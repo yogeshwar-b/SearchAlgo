@@ -78,50 +78,25 @@ def a_star_search(terrain, start, end, heuristic_type="euclidean"):
     return None
 
 
-test_case_1 = {
-    "terrain": [
-        [1, 1, 1, 1, 1, 1, 1],
-        [1, 0, 0, 1, 0, 0, 1],
-        [1, 1, 1, 1, 1, 0, 1],
-        [0, 1, 0, 0, 1, 1, 1],
-        [1, 1, 1, 1, 1, 0, 1],
-        [1, 0, 0, 1, 1, 1, 1],
-        [1, 1, 1, 1, 0, 1, 1]
-    ],
-    "start": (0, 0),
-    "end": (6, 6),
-    "expected": [(0, 0), (1, 0), (2, 1), (2, 2), (2, 3), (3, 4),(4, 4),(5, 5),(6, 6)]
-}
+import ast
 
-test_case_2 = {
-    "terrain": [
-        [1, 1, 1, 0, 1, 1],
-        [1, 0, 1, 0, 1, 1],
-        [1, 1, 1, 1, 1, 0],
-        [0, 1, 0, 1, 1, 1],
-        [1, 1, 1, 1, 0, 1],
-        [1, 0, 1, 1, 1, 1]
-    ],
-    "start": (0, 0),
-    "end": (5, 5),
-    "expected":[(0, 0),(1, 0),(2, 1),(2, 2),(3, 3),(4, 3),(5, 4),(5, 5)]
-}
+def process_test_file(input_file, output_file):
+    with open(input_file, 'r') as f_in, open(output_file, 'w') as f_out:
+        for line in f_in:
+            if not line.strip(): continue
+            
+            # Convert string line to Python dictionary
+            data = ast.literal_eval(line.strip())
+            
+            res_euc = a_star_search(data["terrain"], tuple(data["start"]), tuple(data["end"]), "euclidean")
+            res_obs = a_star_search(data["terrain"], tuple(data["start"]), tuple(data["end"]), "obstacle")
+            
+            f_out.write(f"--- Processing Test Case ---\n")
+            f_out.write(f"Start: {data['start']} | End: {data['end']}\n")
+            f_out.write(f"Expected: {data['expected']}\n")
+            f_out.write(f"Euclidean Result: {res_euc}\n")
+            f_out.write(f"Obstacle Result:  {res_obs}\n")
+            f_out.write(f"Match (Euclidean): {res_euc == [tuple(x) for x in data['expected']]}\n")
+            f_out.write(f"Match (Obstacle): {res_obs == [tuple(x) for x in data['expected']]}\n\n")
 
-
-def run_all_tests():
-    test_cases = [
-        ("Test Case 1", test_case_1),
-        ("Test Case 2", test_case_2)
-    ]
-    
-    for name, data in test_cases:
-        print(f"\n=== {name} ===")
-        print(f"Expected Result: {data['expected']}")
-        
-        res_euc = a_star_search(data["terrain"], data["start"], data["end"], "euclidean")
-        print(f"Euclidean Path: {res_euc}")
-        
-        res_obs = a_star_search(data["terrain"], data["start"], data["end"], "obstacle")
-        print(f"Obstacle Path:  {res_obs}")
-
-run_all_tests()
+process_test_file('inputPS06.txt', 'outputPS06.txt')

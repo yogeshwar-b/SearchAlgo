@@ -1,0 +1,56 @@
+--- Processing Test Case ---
+Start: [0, 0] | End: [6, 6]
+Expected: [[0, 0], [1, 0], [2, 1], [2, 2], [2, 3], [3, 4], [4, 4], [5, 5], [6, 6]]
+Euclidean Result: [(0, 0), (1, 0), (2, 1), (2, 2), (2, 3), (3, 4), (4, 4), (5, 5), (6, 6)]
+Obstacle Result:  [(0, 0), (1, 0), (2, 1), (3, 1), (4, 2), (5, 3), (5, 4), (6, 5), (6, 6)]
+Match (Euclidean): True
+Match (Obstacle): False
+
+--- Processing Test Case ---
+Start: [0, 0] | End: [5, 5]
+Expected: [[0, 0], [1, 0], [2, 1], [2, 2], [3, 3], [4, 3], [5, 4], [5, 5]]
+Euclidean Result: [(0, 0), (1, 0), (2, 1), (2, 2), (3, 3), (4, 3), (5, 4), (5, 5)]
+Obstacle Result:  [(0, 0), (1, 0), (2, 1), (3, 1), (4, 2), (5, 3), (5, 4), (5, 5)]
+Match (Euclidean): True
+Match (Obstacle): False
+
+--- Processing Test Case ---
+Start: [0, 0] | End: [5, 5]
+Expected: [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]
+Euclidean Result: [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]
+Obstacle Result:  [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]
+Match (Euclidean): True
+Match (Obstacle): True
+
+--- Processing Test Case ---
+Start: [0, 0] | End: [4, 4]
+Expected: [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4]]
+Euclidean Result: [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)]
+Obstacle Result:  [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4)]
+Match (Euclidean): True
+Match (Obstacle): True
+
+--- Processing Test Case ---
+Start: [0, 0] | End: [0, 4]
+Expected: [[0, 0], [1, 0], [2, 0], [3, 0], [4, 1], [4, 2], [4, 3], [3, 4], [2, 4], [1, 4], [0, 4]]
+Euclidean Result: [(0, 0), (1, 0), (2, 0), (3, 0), (4, 1), (4, 2), (4, 3), (3, 4), (2, 4), (1, 4), (0, 4)]
+Obstacle Result:  [(0, 0), (1, 0), (2, 0), (3, 0), (4, 1), (4, 2), (4, 3), (3, 4), (2, 4), (1, 4), (0, 4)]
+Match (Euclidean): True
+Match (Obstacle): True
+
+--- Processing Test Case ---
+Start: [0, 0] | End: [2, 0]
+Expected: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 4], [2, 4], [3, 4], [4, 3], [4, 2], [4, 1], [3, 0], [2, 0]]
+Euclidean Result: [(0, 0), (0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (3, 4), (4, 3), (4, 2), (4, 1), (3, 0), (2, 0)]
+Obstacle Result:  [(0, 0), (0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (3, 4), (4, 3), (4, 2), (4, 1), (3, 0), (2, 0)]
+Match (Euclidean): True
+Match (Obstacle): True
+
+--- Processing Test Case ---
+Start: [0, 0] | End: [5, 5]
+Expected: [[0, 0], [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 5]]
+Euclidean Result: [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]
+Obstacle Result:  [(0, 0), (0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 5)]
+Match (Euclidean): False
+Match (Obstacle): True
+
