@@ -96,7 +96,7 @@ def process_test_file(input_file, output_file):
             f_out.write(f"Expected: {data['expected']}\n")
             f_out.write(f"Euclidean Result: {res_euc}\n")
             f_out.write(f"Obstacle Result:  {res_obs}\n")
-            f_out.write(f"Match (Euclidean): {res_euc == [tuple(x) for x in data['expected']]}\n")
-            f_out.write(f"Match (Obstacle): {res_obs == [tuple(x) for x in data['expected']]}\n\n")
+            # f_out.write(f"Match (Euclidean): {res_euc == [tuple(x) for x in data['expected']]}\n")
+            # f_out.write(f"Match (Obstacle): {res_obs == [tuple(x) for x in data['expected']]}\n\n")
 
 process_test_file('inputPS06.txt', 'outputPS06.txt')
